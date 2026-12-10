@@ -8,6 +8,7 @@
 | [lab1](lab1) | Сучасні можливості Java та Data-Oriented Programming (Records, Sealed Types, Switch Expressions, Text Blocks) | ✅ |
 | [lab2](lab2) | Збірка проєкту за допомогою Gradle (Version Catalog) та Java Collections Framework | ✅ |
 | [lab3](lab3) | Нескінченні потоки, Optional та Stream Gatherers | ✅ |
+| [lab4](lab4) | Віртуальні потоки (Virtual Threads) та бенчмаркінг продуктивності | ✅ |
 
 ## Розрахунок варіанта
 
@@ -48,14 +49,22 @@
 
 Пакет: `ua.kpi.comsys.streams`. Детальний звіт: [lab3/README.md](lab3/README.md).
 
+## Лабораторна робота 4
+
+Варіант 1: симулятор телеметрії та опитувач IoT-пристроїв.
+
+Сервіс паралельно опитує три репліки, повертає відповідь найшвидшої та скасовує решту. Є три реалізації
+одного сценарію: `ThreadPoolExecutor`, `CompletableFuture` та віртуальні потоки. Клас
+`PerformanceBenchmarkMain` порівнює їх на 10 000 запитів.
+
+Пакет: `ua.kpi.comsys.vthreads`. Детальний звіт і результати бенчмарку: [lab4/README.md](lab4/README.md).
+
 ## Запуск тестів
 
-Потрібен **JDK 21** для lab1 та lab2 і **JDK 24 або новіший** для lab3 (там використовується `Gatherer`).
+Потрібен **JDK 21** для lab1 та lab2, **JDK 24** для lab3 (там використовується `Gatherer`) і **JDK 25** для lab4.
 
 ```bash
-cd lab1          # або lab2, lab3
+cd lab1          # або lab2, lab3, lab4
 ./gradlew test   # Linux / macOS
 gradlew.bat test # Windows
 ```
-
-Звіт про покриття (JaCoCo): `labN/build/reports/jacoco/test/html/index.html`.
