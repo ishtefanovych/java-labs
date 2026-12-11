@@ -9,6 +9,7 @@
 | [lab2](lab2) | Збірка проєкту за допомогою Gradle (Version Catalog) та Java Collections Framework | ✅ |
 | [lab3](lab3) | Нескінченні потоки, Optional та Stream Gatherers | ✅ |
 | [lab4](lab4) | Віртуальні потоки (Virtual Threads) та бенчмаркінг продуктивності | ✅ |
+| [lab5](lab5) | Інтероп Java 25 та Kotlin: JSpecify, корутини на віртуальних потоках, Java-friendly ABI | ✅ |
 
 ## Розрахунок варіанта
 
@@ -59,12 +60,24 @@
 
 Пакет: `ua.kpi.comsys.vthreads`. Детальний звіт і результати бенчмарку: [lab4/README.md](lab4/README.md).
 
+## Лабораторна робота 5
+
+Варіант 1: аналітика розподілених логів та телеметрії вузлів.
+
+Двошаровий мультимовний модуль: Java-репозиторій логів (`JavaServerLogRepository`, records, розмітка
+JSpecify) і Kotlin-сервіс `ServerTelemetryProcessor`, який паралельно читає фрагменти логів корутинами на
+віртуальних потоках Java 25. Java-клієнт `HybridApp` викликає Kotlin через `CompletableFuture`-фасад та
+extension-функцію.
+
+Пакети: `ua.kpi.comsys.polyglot` та `ua.kpi.comsys.java`. Детальний звіт: [lab5/README.md](lab5/README.md).
+
 ## Запуск тестів
 
-Потрібен **JDK 21** для lab1 та lab2, **JDK 24** для lab3 (там використовується `Gatherer`) і **JDK 25** для lab4.
+Потрібен **JDK 21** для lab1 та lab2, **JDK 24** для lab3 (там використовується `Gatherer`) і **JDK 25** для lab4 та lab5.
 
 ```bash
-cd lab1          # або lab2, lab3, lab4
+cd lab1          # або lab2, lab3, lab4, lab5
 ./gradlew test   # Linux / macOS
 gradlew.bat test # Windows
 ```
+
